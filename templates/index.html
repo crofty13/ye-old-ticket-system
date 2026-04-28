@@ -2,12 +2,17 @@
 {% block title %}Tickets — Ye Oldy Ticket System{% endblock %}
 {% block content %}
   <h1>Active items</h1>
-  <p class="lede">Three open security support tickets. Choose one to read the (wholly made-up) particulars.</p>
+  <p class="lede">Open security support tickets. Choose one to read the (wholly made-up) particulars.</p>
   <ul class="ticket-list">
     {% for t in tickets %}
       <li>
         <a class="ticket-card" href="{{ url_for('ticket', ticket_id=t.id) }}">
-          <span class="ticket-id">#{{ t.id }}</span>
+          <span class="ticket-card-top">
+            <span class="ticket-id">#{{ t.id }}</span>
+            {% if t.get("priority") %}
+              <span class="ticket-priority ticket-priority-{{ t.priority }}">{{ t.priority }}</span>
+            {% endif %}
+          </span>
           <span class="ticket-title">{{ t.title }}</span>
           <span class="ticket-mitre">MITRE {{ t.mitre.id }} — {{ t.mitre.name }}</span>
         </a>

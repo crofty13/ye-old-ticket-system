@@ -7,7 +7,12 @@
       <h1>Ticket #{{ t.id }}: {{ t.title }}</h1>
       <p class="status">
         <span class="status-label">Status</span>
-        <span class="status-pill status-open">{{ t.status }}</span>
+        <span class="status-pills">
+          <span class="status-pill status-open">{{ t.status }}</span>
+          {% if t.get("priority") %}
+            <span class="status-pill status-urgent">{{ t.priority }}</span>
+          {% endif %}
+        </span>
       </p>
     </header>
 
@@ -25,6 +30,17 @@
       <h2>Description</h2>
       <p>{{ t.summary }}</p>
     </section>
+
+    {% if t.get("affected_services") %}
+      <section class="affected-services box">
+        <h2>Services impacted</h2>
+        <ul>
+          {% for svc in t.affected_services %}
+            <li>{{ svc }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
 
     <div class="grid-3">
       <section class="box box-history">

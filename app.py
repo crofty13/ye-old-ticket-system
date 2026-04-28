@@ -141,6 +141,65 @@ TICKETS = {
             "Engaged legal/privacy to determine if code samples may have left the org boundary.",
         ],
     },
+    104: {
+        "id": 104,
+        "title": "Packet loss issues with main switch",
+        "status": "open",
+        "priority": "urgent",
+        "mitre": {
+            "id": "T1498",
+            "name": "Network Denial of Service",
+            "url": "https://attack.mitre.org/techniques/T1498/",
+        },
+        "summary": (
+            "The campus core switch pair is exhibiting bursty queue drops and wildly inconsistent "
+            "data-plane throughput on the east uplinks. Throughput oscillates between nominal line "
+            "rate and sub-megabit stalls; latency spikes correlate with microbursts on VLAN trunks "
+            "carrying east–west application traffic. NetOps suspects a combination of oversubscribed "
+            "buffers and a possible STP reconvergence loop during maintenance overlap; incident framed "
+            "under availability abuse patterns (T1498) for cross-team tracking only — no confirmed "
+            "malicious actor at this time."
+        ),
+        "affected_services": [
+            "OpenAI AI — internal gateway to chat completions & embeddings (billing-llm01)",
+            "Payments settlement — ACH microbatch service (window 14:00–14:45 UTC)",
+            "Customer 360 — Kafka ingest + API façade for retail POS telemetry",
+            "Support voice routing — SIP edge through the same DC fabric",
+        ],
+        "history": [
+            {
+                "when": "2026-04-27 11:05 UTC",
+                "author": "NOC auto-ticket",
+                "text": "Threshold breach: IF-MIB ifOutDiscards delta spike on core-sw-01 Te1/0/12–14. "
+                "Synthetic probes to east VLANs show 12–38% loss in rolling 5-minute windows.",
+            },
+            {
+                "when": "2026-04-27 11:22 UTC",
+                "author": "Declan O’Rourke (NetOps L3 — primary)",
+                "text": "Took bridge; escalated to urgent. Mirroring uplink toward lab tap. "
+                "OpenAI AI gateway and Payments settlement both reporting client-side timeouts; "
+                "correlating DSCP marking vs queue depth on the affected QoS class.",
+            },
+            {
+                "when": "2026-04-27 11:48 UTC",
+                "author": "Declan O’Rourke (NetOps L3 — primary)",
+                "text": "Temporarily shifted eastbound east–west flows to standby SVI on core-sw-02; "
+                "loss dropped but Customer 360 ingest still choppy — investigating PFC pause frames "
+                "from an adjacent storage TOR mis-announcement.",
+            },
+        ],
+        "hosts": [
+            "core-sw-01.corp.net (10.1.0.2) — Cisco 9500, east uplink bundle Te1/0/12–15, elevated discards",
+            "core-sw-02.corp.net (10.1.0.3) — standby core, partial failover path active",
+            "tor-storage-east-04.corp.net — suspected pause-storm source (under validation)",
+        ],
+        "steps": [
+            "Captured sFlow from core toward NMS; opened bridge with Apps SRE for OpenAI AI & Payments.",
+            "Disabled aggressive LLDP MED refresh on suspect TOR; scheduled controlled STP root guard review.",
+            "Increased buffer carve-out for queue serving API east–west class (CHG-99211, emergency CAB).",
+            "Left synthetic throughput generators running between east pods until 24h stability window met.",
+        ],
+    },
 }
 
 
