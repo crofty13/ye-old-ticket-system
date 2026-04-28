@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}#{{ t.id }} — Ye Oldy Ticket System{% endblock %}
+{% block content %}
+  <p class="back"><a href="{{ url_for('index') }}">← All tickets</a></p>
+  <article class="ticket-detail">
+    <header class="ticket-header">
+      <h1>Ticket #{{ t.id }}: {{ t.title }}</h1>
+      <p class="status">
+        <span class="status-label">Status</span>
+        <span class="status-pill status-open">{{ t.status }}</span>
+      </p>
+    </header>
+
+    <section class="mitre-banner">
+      <h2>MITRE ATT&amp;CK reference</h2>
+      <p>
+        <a href="{{ t.mitre.url }}" rel="noopener noreferrer" target="_blank" class="mitre-link"
+          >{{ t.mitre.id }}: {{ t.mitre.name }}</a
+        >
+        — for educational alignment only; this incident is invented.
+      </p>
+    </section>
+
+    <section class="summary">
+      <h2>Description</h2>
+      <p>{{ t.summary }}</p>
+    </section>
+
+    <div class="grid-3">
+      <section class="box box-history">
+        <h2>Engineer history</h2>
+        <ol class="history-list">
+          {% for h in t.history %}
+            <li>
+              <div class="history-meta">
+                <span class="history-when">{{ h.when }}</span>
+                <span class="history-who">{{ h.author }}</span>
+              </div>
+              <p class="history-text">{{ h.text }}</p>
+            </li>
+          {% endfor %}
+        </ol>
+      </section>
+      <section class="box box-hosts">
+        <h2>Hosts impacted</h2>
+        <ul>
+          {% for h in t.hosts %}
+            <li>{{ h }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      <section class="box box-steps">
+        <h2>Steps taken</h2>
+        <ol>
+          {% for s in t.steps %}
+            <li>{{ s }}</li>
+          {% endfor %}
+        </ol>
+      </section>
+    </div>
+  </article>
+{% endblock %}
