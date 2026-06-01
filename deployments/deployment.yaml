@@ -1,0 +1,60 @@
+# Local Kubernetes — applied by ./deploy-local-k8s.sh (image tag set by that script)
+apiVersion: v1
+kind: Service
+metadata:
+  name: ye-oldy-ticket-system
+  namespace: default
+  labels:
+    app: ye-oldy-ticket-system
+spec:
+  type: LoadBalancer
+  selector:
+    app: ye-oldy-ticket-system
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 5000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ye-oldy-ticket-system
+  namespace: default
+  labels:
+    app: ye-oldy-ticket-system
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ye-oldy-ticket-system
+  template:
+    metadata:
+      labels:
+        app: ye-oldy-ticket-system
+    spec:
+      containers:
+        - name: web
+          image: ye-oldy-ticket-system:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 5000
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "50m"
+            limits:
+              memory: "256Mi"
+              cpu: "500m"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 15
