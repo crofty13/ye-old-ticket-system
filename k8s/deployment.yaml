@@ -34,7 +34,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: ye-oldy-ticket-system:latest
+          image: ye-oldy-ticket-system:v2
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

@@ -20,18 +20,18 @@ TICKETS = {
         ),
         "history": [
             {
-                "when": "2026-04-26 08:14 UTC",
+                "when": "2026-06-01 08:14 UTC",
                 "author": "M. Okonkwo (SOC L2)",
                 "text": "Alert triaged; correlated with WAF ‘bad SSL’ cluster #4412. Paged on-call IR.",
             },
             {
-                "when": "2026-04-26 08:22 UTC",
+                "when": "2026-06-01 08:22 UTC",
                 "author": "A. Vance (IR Lead)",
                 "text": "Declared sev-2. Snapshot of VPN config and patch level collected. "
                 "Vendor advisory T-2026-118 matches observed probe signature.",
             },
             {
-                "when": "2026-04-26 09:01 UTC",
+                "when": "2026-06-01 09:01 UTC",
                 "author": "A. Vance (IR Lead)",
                 "text": "No successful session established; exploit chain appears to have failed "
                 "at stage 2. Preserving edge PCAP for 72h. Coordinating with NetEng for "
@@ -66,19 +66,19 @@ TICKETS = {
         ),
         "history": [
             {
-                "when": "2026-04-25 14:33 UTC",
+                "when": "2026-06-01 10:33 UTC",
                 "author": "R. Kim (EDR)",
                 "text": "Process tree: WINWORD.EXE → powershell.exe. Command line truncated in "
                 "first event; full capture retrieved from sensor archive.",
             },
             {
-                "when": "2026-04-25 14:50 UTC",
+                "when": "2026-06-01 10:50 UTC",
                 "author": "R. Kim (EDR)",
                 "text": "Device quarantined on network. User session preserved for memory "
                 "image. No C2 beacons in first 20 minutes of PCAP.",
             },
             {
-                "when": "2026-04-25 16:10 UTC",
+                "when": "2026-06-01 12:10 UTC",
                 "author": "A. Vance (IR Lead)",
                 "text": "Declared contained but not closed — checking GPO drift on Office "
                 "protected view settings for the OU.",
@@ -92,7 +92,7 @@ TICKETS = {
             "Blocked outbound SMB from finance subnet at firewall (temporary) pending review.",
             "Exported shell history and amsi bypass attempts from the same process tree.",
             "Submitted macro sample to internal sandbox; hash whitelisted in mail filter for similar subjects.",
-            "Reimage scheduled for 2026-04-28 if lateral movement is ruled out by AD review.",
+            "Reimage scheduled for 2026-06-03 if lateral movement is ruled out by AD review.",
         ],
     },
     103: {
@@ -112,19 +112,19 @@ TICKETS = {
         ),
         "history": [
             {
-                "when": "2026-04-24 22:10 UTC",
+                "when": "2026-06-01 13:10 UTC",
                 "author": "DLP Bot + L. Patil (SecOps)",
                 "text": "Policy ‘source-code egress’ tripped. Session attributed to buildsvc-ci "
                 "on jenkins-arc-03. Ticket auto-created.",
             },
             {
-                "when": "2026-04-24 22:45 UTC",
+                "when": "2026-06-01 13:45 UTC",
                 "author": "L. Patil (SecOps)",
                 "text": "SRE confirms no release pipeline targets that hostname. API token "
                 "for cloud sync found in env of job #18821 (rotated, job killed).",
             },
             {
-                "when": "2026-04-25 01:20 UTC",
+                "when": "2026-06-01 14:20 UTC",
                 "author": "A. Vance (IR Lead)",
                 "text": "Possibly long-running compromised pipeline step or stolen job "
                 "credentials. CI signing keys under review; not closing until scope confirmed.",
@@ -168,20 +168,20 @@ TICKETS = {
         ],
         "history": [
             {
-                "when": "2026-04-27 11:05 UTC",
+                "when": "2026-06-01 11:05 UTC",
                 "author": "NOC auto-ticket",
                 "text": "Threshold breach: IF-MIB ifOutDiscards delta spike on core-sw-01 Te1/0/12–14. "
                 "Synthetic probes to east VLANs show 12–38% loss in rolling 5-minute windows.",
             },
             {
-                "when": "2026-04-27 11:22 UTC",
+                "when": "2026-06-01 11:22 UTC",
                 "author": "Declan O’Rourke (NetOps L3 — primary)",
                 "text": "Took bridge; escalated to urgent. Mirroring uplink toward lab tap. "
                 "OpenAI AI gateway and Payments settlement both reporting client-side timeouts; "
                 "correlating DSCP marking vs queue depth on the affected QoS class.",
             },
             {
-                "when": "2026-04-27 11:48 UTC",
+                "when": "2026-06-01 11:48 UTC",
                 "author": "Declan O’Rourke (NetOps L3 — primary)",
                 "text": "Temporarily shifted eastbound east–west flows to standby SVI on core-sw-02; "
                 "loss dropped but Customer 360 ingest still choppy — investigating PFC pause frames "

@@ -7,4 +7,4 @@ resources:
 images:
   - name: ye-oldy-ticket-system
     newName: your-dockerhub-username/ye-oldy-ticket-system
-    newTag: latest
+    newTag: v2
